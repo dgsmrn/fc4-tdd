@@ -15,9 +15,7 @@ export class BookingController {
       const endDate = new Date(req.body.endDate);
 
       if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
-        return res
-          .status(400)
-          .json({ message: "Data de início ou fim inválida." });
+        return res.status(400).json({ message: "Data de início ou fim inválida." });
       }
 
       const dto: CreateBookingDTO = {
@@ -44,9 +42,7 @@ export class BookingController {
         },
       });
     } catch (error: any) {
-      return res
-        .status(400)
-        .json({ message: error.message || "An unexpected error occurred" });
+      return res.status(400).json({ message: error.message || "An unexpected error occurred" });
     }
   }
 
@@ -55,9 +51,7 @@ export class BookingController {
       const bookingId = req.params.id;
       await this.bookingService.cancelBooking(bookingId);
 
-      return res
-        .status(200)
-        .json({ message: "Reserva cancelada com sucesso." });
+      return res.status(200).json({ message: "Reserva cancelada com sucesso." });
     } catch (error: any) {
       return res.status(400).json({ message: "Reserva não encontrada." });
     }

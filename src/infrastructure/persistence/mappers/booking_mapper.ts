@@ -10,13 +10,7 @@ export class BookingMapper {
     const guest = UserMapper.toDomain(entity.guest);
     const dateRange = new DateRange(entity.startDate, entity.endDate);
 
-    const booking = new Booking(
-      entity.id,
-      property || PropertyMapper.toDomain(entity.property),
-      guest,
-      dateRange,
-      entity.guestCount
-    );
+    const booking = new Booking(entity.id, property || PropertyMapper.toDomain(entity.property), guest, dateRange, entity.guestCount);
 
     booking["totalPrice"] = Number(entity.totalPrice);
     booking["status"] = entity.status;

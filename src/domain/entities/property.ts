@@ -8,7 +8,7 @@ export class Property {
     private name: string,
     private description: string,
     private maxGuests: number,
-    private basePricePerNight: number
+    private basePricePerNight: number,
   ) {
     if (!name) {
       throw new Error("O nome é obrigatório");
@@ -45,9 +45,7 @@ export class Property {
 
   validateGuestCount(guestCount: number): void {
     if (guestCount > this.maxGuests) {
-      throw new Error(
-        `Número máximo de hóspedes excedido. Máximo permitido: ${this.maxGuests}.`
-      );
+      throw new Error(`Número máximo de hóspedes excedido. Máximo permitido: ${this.maxGuests}.`);
     }
   }
 
@@ -63,11 +61,7 @@ export class Property {
   }
 
   isAvailable(dateRange: DateRange): boolean {
-    return !this.bookings.some(
-      (booking) =>
-        booking.getStatus() === "CONFIRMED" &&
-        booking.getDateRange().overlaps(dateRange)
-    );
+    return !this.bookings.some((booking) => booking.getStatus() === "CONFIRMED" && booking.getDateRange().overlaps(dateRange));
   }
 
   addBooking(booking: Booking): void {

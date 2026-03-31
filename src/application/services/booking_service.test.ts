@@ -18,21 +18,12 @@ describe("BookingService", () => {
     const mockPropertyRepositoy = {} as any;
     const mockUserRepositoy = {} as any;
 
-    mockPropertyService = new PropertyService(
-      mockPropertyRepositoy
-    ) as jest.Mocked<PropertyService>;
-
-    mockUserService = new UserService(
-      mockUserRepositoy
-    ) as jest.Mocked<UserService>;
+    mockPropertyService = new PropertyService(mockPropertyRepositoy) as jest.Mocked<PropertyService>;
+    mockUserService = new UserService(mockUserRepositoy) as jest.Mocked<UserService>;
 
     fakeBookingRepository = new FakeBookingRepository();
 
-    bookingService = new BookingService(
-      fakeBookingRepository,
-      mockPropertyService,
-      mockUserService
-    );
+    bookingService = new BookingService(fakeBookingRepository, mockPropertyService, mockUserService);
   });
 
   it("deve criar uma reserva com sucesso usando respositorio fake", async () => {
@@ -81,9 +72,7 @@ describe("BookingService", () => {
       guestCount: 2,
     };
 
-    await expect(bookingService.createBooking(bookingDTO)).rejects.toThrow(
-      "Propriedade não encontrada."
-    );
+    await expect(bookingService.createBooking(bookingDTO)).rejects.toThrow("Propriedade não encontrada.");
   });
 
   it("deve lançar um erro quando o usuário não for encontrado", async () => {
@@ -102,9 +91,7 @@ describe("BookingService", () => {
       guestCount: 2,
     };
 
-    await expect(bookingService.createBooking(bookingDTO)).rejects.toThrow(
-      "Usuário não encontrado."
-    );
+    await expect(bookingService.createBooking(bookingDTO)).rejects.toThrow("Usuário não encontrado.");
   });
 
   it("deve lançar um erro ao tentar criar reserva para um período já reservado", async () => {
@@ -135,14 +122,10 @@ describe("BookingService", () => {
 
     mockProperty.isAvailable.mockReturnValue(false);
     mockProperty.addBooking.mockImplementationOnce(() => {
-      throw new Error(
-        "A propriedade não está disponível para o período selecionado."
-      );
+      throw new Error("A propriedade não está disponível para o período selecionado.");
     });
 
-    await expect(bookingService.createBooking(bookingDTO)).rejects.toThrow(
-      "A propriedade não está disponível para o período selecionado."
-    );
+    await expect(bookingService.createBooking(bookingDTO)).rejects.toThrow("A propriedade não está disponível para o período selecionado.");
   });
 
   it("deve cancelar uma reserva existente usando o repositório fake", async () => {
@@ -175,9 +158,7 @@ describe("BookingService", () => {
 
     await bookingService.cancelBooking(booking.getId());
 
-    const canceledBooking = await fakeBookingRepository.findById(
-      booking.getId()
-    );
+    const canceledBooking = await fakeBookingRepository.findById(booking.getId());
 
     expect(canceledBooking?.getStatus()).toBe("CANCELLED");
     expect(spyFindById).toHaveBeenCalledWith(booking.getId());
@@ -185,11 +166,8 @@ describe("BookingService", () => {
     spyFindById.mockRestore();
   });
 
-  it("deve lançar um erro ao tentar cancelar uma reserva inexistente", async () => {
+  it("deve retornar erro ao tentar cancelar uma reserva que não existe", async () => {
     const bookingId = "invalid-id";
-
-    await expect(bookingService.cancelBooking(bookingId)).rejects.toThrow(
-      "Reserva não encontrada."
-    );
+    await expect(bookingService.cancelBooking(bookingId)).rejects.toThrow("Reserva não encontrada.");
   });
 });

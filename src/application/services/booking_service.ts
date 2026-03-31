@@ -10,13 +10,11 @@ export class BookingService {
   constructor(
     private readonly bookingRepository: BookingRepository,
     private readonly propertyService: PropertyService,
-    private readonly userService: UserService
+    private readonly userService: UserService,
   ) {}
 
   async createBooking(dto: CreateBookingDTO): Promise<Booking> {
-    const property = await this.propertyService.findPropertyById(
-      dto.propertyId
-    );
+    const property = await this.propertyService.findPropertyById(dto.propertyId);
     if (!property) {
       throw new Error("Propriedade não encontrada.");
     }
@@ -28,13 +26,7 @@ export class BookingService {
 
     const dateRange = new DateRange(dto.startDate, dto.endDate); // altamente acoplado precisa de mock
 
-    const booking = new Booking(
-      uuidv4(),
-      property,
-      guest,
-      dateRange,
-      dto.guestCount
-    );
+    const booking = new Booking(uuidv4(), property, guest, dateRange, dto.guestCount);
 
     await this.bookingRepository.save(booking);
     return booking;

@@ -29,13 +29,7 @@ describe("TypeORMPropertyRepository", () => {
   });
 
   it("deve salvar uma propriedade com sucesso", async () => {
-    const property = new Property(
-      "1",
-      "Casa na Praia",
-      "Vista para o mar",
-      6,
-      200
-    );
+    const property = new Property("1", "Casa na Praia", "Vista para o mar", 6, 200);
 
     await propertyRepository.save(property);
     const savedProperty = await repository.findOne({ where: { id: "1" } });
@@ -44,13 +38,7 @@ describe("TypeORMPropertyRepository", () => {
   });
 
   it("deve retornar uma propriedade com ID valido", async () => {
-    const property = new Property(
-      "1",
-      "Casa na Praia",
-      "Vista para o mar",
-      6,
-      200
-    );
+    const property = new Property("1", "Casa na Praia", "Vista para o mar", 6, 200);
     await propertyRepository.save(property);
 
     const savedProperty = await propertyRepository.findById("1");

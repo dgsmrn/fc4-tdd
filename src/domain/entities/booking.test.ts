@@ -6,10 +6,7 @@ describe("Booking Entity", () => {
   it("deve criar uma instância de Booking com todos os atributos", () => {
     const property = new Property("1", "Casa", "Descrição", 4, 100);
     const user = new User("1", "João Silva");
-    const dateRange = new DateRange(
-      new Date("2024-12-20"),
-      new Date("2024-12-25")
-    );
+    const dateRange = new DateRange(new Date("2024-12-20"), new Date("2024-12-25"));
 
     const booking = new Booking("1", property, user, dateRange, 2);
 
@@ -23,10 +20,7 @@ describe("Booking Entity", () => {
   it("deve lançar um erro se o número de hóspedes for zero ou negativo", () => {
     const property = new Property("1", "Casa", "Descrição", 5, 150);
     const user = new User("1", "José Santos");
-    const dateRange = new DateRange(
-      new Date("2024-12-10"),
-      new Date("2024-12-15")
-    );
+    const dateRange = new DateRange(new Date("2024-12-10"), new Date("2024-12-15"));
 
     expect(() => {
       new Booking("1", property, user, dateRange, 0);
@@ -36,10 +30,7 @@ describe("Booking Entity", () => {
   it("deve lançar um erro ao tentar reservar com número de hóspedes acima do máximo permitido", () => {
     const property = new Property("1", "Casa", "Descrição", 4, 150);
     const user = new User("1", "José Santos");
-    const dateRange = new DateRange(
-      new Date("2024-12-10"),
-      new Date("2024-12-15")
-    );
+    const dateRange = new DateRange(new Date("2024-12-10"), new Date("2024-12-15"));
 
     expect(() => {
       new Booking("1", property, user, dateRange, 5);
@@ -50,10 +41,7 @@ describe("Booking Entity", () => {
     // Arrange
     const property = new Property("1", "Casa", "Descrição", 4, 300);
     const user = new User("1", "José Santos");
-    const dateRange = new DateRange(
-      new Date("2024-12-01"),
-      new Date("2024-12-10")
-    );
+    const dateRange = new DateRange(new Date("2024-12-01"), new Date("2024-12-10"));
 
     // Act
     const booking = new Booking("1", property, user, dateRange, 4);
@@ -66,15 +54,9 @@ describe("Booking Entity", () => {
     // Arrange
     const property = new Property("1", "Casa", "Descrição", 4, 300);
     const user = new User("1", "José Santos");
-    const dateRange = new DateRange(
-      new Date("2024-12-01"),
-      new Date("2024-12-10")
-    );
+    const dateRange = new DateRange(new Date("2024-12-01"), new Date("2024-12-10"));
     const booking = new Booking("1", property, user, dateRange, 4);
-    const dateRange2 = new DateRange(
-      new Date("2024-12-02"),
-      new Date("2024-12-09")
-    );
+    const dateRange2 = new DateRange(new Date("2024-12-02"), new Date("2024-12-09"));
 
     expect(() => {
       new Booking("2", property, user, dateRange2, 4);
@@ -84,10 +66,7 @@ describe("Booking Entity", () => {
   it("deve cancelar uma reserva sem reembolso quando faltam menos de 1 dia para o check-in", () => {
     const property = new Property("1", "Casa", "Descrição", 4, 300);
     const user = new User("1", "José Santos");
-    const dateRange = new DateRange(
-      new Date("2024-12-20"),
-      new Date("2024-12-22")
-    );
+    const dateRange = new DateRange(new Date("2024-12-20"), new Date("2024-12-22"));
     const booking = new Booking("1", property, user, dateRange, 4);
 
     const currentDate = new Date("2024-12-20");
@@ -100,10 +79,7 @@ describe("Booking Entity", () => {
   it("deve cancelar uma reserva com reembolso total quando a data for superior a 7 dias antes do check-in", () => {
     const property = new Property("1", "Casa", "Descrição", 4, 300);
     const user = new User("1", "José Santos");
-    const dateRange = new DateRange(
-      new Date("2024-12-20"),
-      new Date("2024-12-25")
-    );
+    const dateRange = new DateRange(new Date("2024-12-20"), new Date("2024-12-25"));
     const booking = new Booking("1", property, user, dateRange, 4);
 
     const currentDate = new Date("2024-12-10");
@@ -116,10 +92,7 @@ describe("Booking Entity", () => {
   it("deve cancelar uma reserva com reembolso parcial quando a data estiver entre 1 e 7 dias antes do check-in", () => {
     const property = new Property("1", "Casa", "Descrição", 4, 300);
     const user = new User("1", "José Santos");
-    const dateRange = new DateRange(
-      new Date("2024-12-20"),
-      new Date("2024-12-25")
-    );
+    const dateRange = new DateRange(new Date("2024-12-20"), new Date("2024-12-25"));
     const booking = new Booking("1", property, user, dateRange, 4);
 
     const currentDate = new Date("2024-12-15");
@@ -132,10 +105,7 @@ describe("Booking Entity", () => {
   it("não deve permitir cancelar a mesma reserva mais que uma vez", () => {
     const property = new Property("1", "Casa", "Descrição", 4, 300);
     const user = new User("1", "José Santos");
-    const dateRange = new DateRange(
-      new Date("2024-12-20"),
-      new Date("2024-12-25")
-    );
+    const dateRange = new DateRange(new Date("2024-12-20"), new Date("2024-12-25"));
     const booking = new Booking("1", property, user, dateRange, 4);
     const currentDate = new Date("2024-12-15");
     booking.cancel(currentDate);

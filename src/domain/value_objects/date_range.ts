@@ -31,8 +31,6 @@ export class DateRange {
   }
 
   overlaps(other: DateRange): boolean {
-    return (
-      this.startDate < other.endDate && other.getStartDate() < this.endDate
-    );
+    return this.startDate < other.endDate && other.getStartDate() < this.endDate;
   }
 }

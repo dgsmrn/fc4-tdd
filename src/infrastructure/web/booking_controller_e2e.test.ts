@@ -35,23 +35,13 @@ beforeAll(async () => {
 
   await dataSource.initialize();
 
-  bookingRepository = new TypeORMBookingRepository(
-    dataSource.getRepository(BookingEntity)
-  );
-  propertyRepository = new TypeORMPropertyRepository(
-    dataSource.getRepository(PropertyEntity)
-  );
-  userRepository = new TypeORMUserRepository(
-    dataSource.getRepository(UserEntity)
-  );
+  bookingRepository = new TypeORMBookingRepository(dataSource.getRepository(BookingEntity));
+  propertyRepository = new TypeORMPropertyRepository(dataSource.getRepository(PropertyEntity));
+  userRepository = new TypeORMUserRepository(dataSource.getRepository(UserEntity));
 
   propertyService = new PropertyService(propertyRepository);
   userService = new UserService(userRepository);
-  bookingService = new BookingService(
-    bookingRepository,
-    propertyService,
-    userService
-  );
+  bookingService = new BookingService(bookingRepository, propertyService, userService);
 
   bookingController = new BookingController(bookingService);
 
@@ -143,9 +133,7 @@ describe("BookingController", () => {
     });
 
     expect(response.status).toBe(400);
-    expect(response.body.message).toBe(
-      "O número de hóspedes deve ser maior que zero."
-    );
+    expect(response.body.message).toBe("O número de hóspedes deve ser maior que zero.");
   });
 
   it("deve retornar 400 ao tentar criar uma reserva com propertyId inválido", async () => {
@@ -172,9 +160,7 @@ describe("BookingController", () => {
 
     const bookingId = response.body.booking.id;
 
-    const cancelResponse = await request(app).post(
-      `/bookings/${bookingId}/cancel`
-    );
+    const cancelResponse = await request(app).post(`/bookings/${bookingId}/cancel`);
 
     expect(cancelResponse.status).toBe(200);
     expect(cancelResponse.body.message).toBe("Reserva cancelada com sucesso.");

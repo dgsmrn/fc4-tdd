@@ -14,22 +14,14 @@ export class Booking {
   private status: "CONFIRMED" | "CANCELLED" = "CONFIRMED";
   private totalPrice: number;
 
-  constructor(
-    id: string,
-    property: Property,
-    guest: User,
-    dateRange: DateRange,
-    guestCount: number
-  ) {
+  constructor(id: string, property: Property, guest: User, dateRange: DateRange, guestCount: number) {
     if (guestCount <= 0) {
       throw new Error("O número de hóspedes deve ser maior que zero.");
     }
     property.validateGuestCount(guestCount);
 
     if (!property.isAvailable(dateRange)) {
-      throw new Error(
-        "A propriedade não está disponível para o período selecionado."
-      );
+      throw new Error("A propriedade não está disponível para o período selecionado.");
     }
 
     this.id = id;

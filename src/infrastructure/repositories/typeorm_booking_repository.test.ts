@@ -22,9 +22,7 @@ describe("TypeORMBookingRepository", () => {
       logging: false,
     });
     await dataSource.initialize();
-    bookingRepository = new TypeORMBookingRepository(
-      dataSource.getRepository(BookingEntity)
-    );
+    bookingRepository = new TypeORMBookingRepository(dataSource.getRepository(BookingEntity));
   });
 
   afterAll(async () => {
@@ -44,13 +42,7 @@ describe("TypeORMBookingRepository", () => {
     });
     await propertyRepository.save(propertyEntity);
 
-    const property = new Property(
-      "1",
-      "Casa na Praia",
-      "Vista para o mar",
-      6,
-      200
-    );
+    const property = new Property("1", "Casa na Praia", "Vista para o mar", 6, 200);
 
     const userEntity = userRepository.create({
       id: "1",
@@ -59,10 +51,7 @@ describe("TypeORMBookingRepository", () => {
     await userRepository.save(userEntity);
 
     const user = new User("1", "Carlos");
-    const dateRange = new DateRange(
-      new Date("2024-12-20"),
-      new Date("2024-12-25")
-    );
+    const dateRange = new DateRange(new Date("2024-12-20"), new Date("2024-12-25"));
 
     const booking = new Booking("1", property, user, dateRange, 4);
     await bookingRepository.save(booking);
@@ -93,13 +82,7 @@ describe("TypeORMBookingRepository", () => {
     });
     await propertyRepository.save(propertyEntity);
 
-    const property = new Property(
-      "1",
-      "Casa na Praia",
-      "Vista para o mar",
-      6,
-      200
-    );
+    const property = new Property("1", "Casa na Praia", "Vista para o mar", 6, 200);
 
     const userEntity = userRepository.create({
       id: "1",
@@ -108,10 +91,7 @@ describe("TypeORMBookingRepository", () => {
     await userRepository.save(userEntity);
 
     const user = new User("1", "Carlos");
-    const dateRange = new DateRange(
-      new Date("2024-12-20"),
-      new Date("2024-12-25")
-    );
+    const dateRange = new DateRange(new Date("2024-12-20"), new Date("2024-12-25"));
 
     const booking = new Booking("1", property, user, dateRange, 4);
     await bookingRepository.save(booking);

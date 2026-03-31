@@ -24,13 +24,7 @@ describe("PropertyService", () => {
   });
 
   it("deve salvar uma nova propriedade com sucesso usando repositorio fake e buscando novamente", async () => {
-    const newProperty = new Property(
-      "3",
-      "Test Property",
-      "Test Description",
-      4,
-      100
-    );
+    const newProperty = new Property("3", "Test Property", "Test Description", 4, 100);
     await fakePropertyRepository.save(newProperty);
 
     const property = await propertyService.findPropertyById("3");

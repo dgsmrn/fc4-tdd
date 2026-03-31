@@ -3,13 +3,7 @@ import { PropertyEntity } from "../entities/property_entity";
 
 export class PropertyMapper {
   static toDomain(entity: PropertyEntity): Property {
-    return new Property(
-      entity.id,
-      entity.name,
-      entity.description,
-      entity.maxGuests,
-      Number(entity.basePricePerNight)
-    );
+    return new Property(entity.id, entity.name, entity.description, entity.maxGuests, Number(entity.basePricePerNight));
   }
 
   static toPersistence(domain: Property): PropertyEntity {
