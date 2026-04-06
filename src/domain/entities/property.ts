@@ -10,11 +10,20 @@ export class Property {
     private maxGuests: number,
     private basePricePerNight: number,
   ) {
+    if (!id) {
+      throw new Error("O ID é obrigatório");
+    }
     if (!name) {
       throw new Error("O nome é obrigatório");
     }
+    if (!description) {
+      throw new Error("A descrição é obrigatória");
+    }
     if (maxGuests <= 0) {
       throw new Error("O número máximo de hóspedes deve ser maior que zero");
+    }
+    if (basePricePerNight <= 0) {
+      throw new Error("O preço por noite deve ser maior que zero");
     }
     this.id = id;
     this.name = name;
